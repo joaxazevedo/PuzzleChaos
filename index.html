@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="P&amp;C Tracker">
+<meta name="theme-color" content="#101522">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="stylesheet" href="./styles.css">
+<title>P&amp;C Tracker</title>
+</head>
+<body>
+<header><h1>P&amp;C Tracker</h1><span id="status"></span><button id="desfazer" class="sec" hidden>Desfazer</button></header>
+<main id="tela"></main>
+<nav>
+  <button data-tela="prioridade">Shards</button>
+  <button data-tela="herois">Heroes</button>
+  <button data-tela="conta">Citadel</button>
+  <button data-tela="times">Lineups</button>
+  <button data-tela="sync">Sync</button>
+</nav>
+<script src="./versao.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# P&C Tracker
+
+PWA para Puzzles & Chaos: Frozen Castle. HTML, CSS e JavaScript puro, sem build e sem dependências.
+
+## Prioridade de Shards
+`pontos = benefício x 10 / (10 + shards que faltam)`, em que
+`benefício = nota Match-3 x peso + nota Tropas x (1 - peso)`. Quem já pode subir vem primeiro.
+
+- As notas (0 a 10) são **estimativas iniciais** tiradas de `docs/`; ajuste em Heroes > Editar.
+- Recrutar custa 10 Shards. O custo de cada Enhancement é informado por você e vale para a raridade.
+- Objetivo padrão: +8 para 5★ e 6★, +5 para 2★, 3★ e 4★ (`config.targets` no JSON).
+
+## Rodar no PC
+`python -m http.server 5500` (ou Live Server do VS Code) e abra `http://localhost:5500`.
+Testes: `npm test`.
+
+## Publicar
+GitHub > Settings > Pages > Deploy from a branch > `main` / `(root)`. No plano grátis o repositório precisa ser público.
+
+## Sincronizar PC e celular
+Use um repositório **privado** (ex.: `GymData`) e um fine-grained token com **Contents: Read and write** só nele.
+Preencha na aba Sync em cada aparelho. Os dados vão para `puzzlechaos.json`.
+No iPhone: Safari > Compartilhar > Adicionar à Tela de Início, e preencha o Sync dentro do app instalado.

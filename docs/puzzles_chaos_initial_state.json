@@ -1,0 +1,449 @@
+{
+    "meta": {
+        "game": "Puzzles & Chaos: Frozen Castle",
+        "schemaVersion": "1.1.0",
+        "lastUpdated": "2026-12-30",
+        "playstyle": "Balanced / No single troop focus"
+    },
+    "account": {
+        "buildings": {
+            "Citadel": 19,
+            "War Hall": 12,
+            "Embassy": 18,
+            "Wall": 18,
+            "Warehouse": 13,
+            "Cavalry Camp": 12,
+            "Weapon Forge": 16
+        },
+        "troops": {
+            "highestUnlocked": {
+                "Infantry": "T6",
+                "Archers": "T5",
+                "Cavalry": "T4"
+            },
+            "soloMonsterDenSafeLevel": 18,
+            "rallyMonsterDenWithAlliesLevel": 20
+        },
+        "totems": [
+            {
+                "name": "3★ Bear Totem",
+                "troop": "Infantry",
+                "enhancement": 7
+            },
+            {
+                "name": "3★ Eagle Totem",
+                "troop": "Archers",
+                "enhancement": 7
+            },
+            {
+                "name": "3★ Wolf Totem",
+                "troop": "Cavalry",
+                "enhancement": 7
+            }
+        ],
+        "inventory": {
+            "diamondsReserve": 50000,
+            "diamondsNote": "Reserved for War Hall Scrolls (Citadel 22 requires War Hall Lv. 21). Rotate 1,500 Diamonds in Bank 1-Day plan (+7%/day).",
+            "omniHeroShards5Star": 10,
+            "curioScrolls": [
+                {
+                    "name": "Ruyi Golden Cudgel Scroll",
+                    "owner": "Wu Kong"
+                },
+                {
+                    "name": "Lava Hammer Scroll",
+                    "owner": "Moleg"
+                }
+            ]
+        }
+    },
+    "lineups": {
+        "match3BossAndDamage": [
+            "Tania",
+            "Edith",
+            "Sirona",
+            "Wu Kong",
+            "Moleg"
+        ],
+        "match3HeavySurvival": [
+            "Tania",
+            "Snowball & Ivy",
+            "Edith",
+            "Sirona",
+            "Moleg"
+        ],
+        "match3BuffControlAlt": [
+            "Tania",
+            "Edmund",
+            "Edith",
+            "Sirona",
+            "Moleg"
+        ],
+        "monsterDenRallyLead": [
+            "Edith",
+            "Tania",
+            "Tutanhet",
+            "Christina",
+            "Aemon"
+        ]
+    },
+    "priorities": [
+        "Push Sirona from Lv. 162 to Lv. 210 using Hero EXP",
+        "Save 200 T5 Evolution Books to break Edith past Lv. 210 (unlocks Curio slot at Lv. 211)",
+        "Use next T4 Evolution Books on Gina (Lv. 130 +4 -> 131) for +8,000 passive Troop Capacity",
+        "Level Edmund (Lv. 1 -> 31 -> 71), Snowball & Ivy (Lv. 31 -> 71) and Moleg (Lv. 31 -> 71) with T1-T3 books",
+        "Upgrade Warehouse and Cavalry Camp to Lv. 19 + Wall to Lv. 19 for Citadel 20",
+        "Push War Hall and Embassy toward Lv. 21 for Citadel 22"
+    ],
+    "heroes": [
+        {
+            "name": "Snowball & Ivy",
+            "stars": 6,
+            "class": "Civil",
+            "element": "Ice",
+            "level": 31,
+            "enhancement": 0,
+            "shards": 0,
+            "priority": "Push to Lv. 71 with T3 books; keep out of map marches (passive Troop HP/DEF/ATK)"
+        },
+        {
+            "name": "Edith",
+            "stars": 5,
+            "class": "Military",
+            "troopType": "Archers",
+            "element": "Ice",
+            "level": 210,
+            "enhancement": 1,
+            "shards": 13,
+            "shardsNeeded": 20,
+            "priority": "1st priority for 200 T5 books (Lv. 211+); buy remaining 7 shards in Hero Plaza Redeem"
+        },
+        {
+            "name": "Saya",
+            "stars": 5,
+            "class": "Civil",
+            "element": "Fire",
+            "level": 172,
+            "enhancement": 0,
+            "shards": 0,
+            "priority": "Hold at Lv. 172 (all passive skills unlocked at Lv. 131)"
+        },
+        {
+            "name": "Sirona",
+            "stars": 5,
+            "class": "Civil",
+            "element": "Dark",
+            "level": 162,
+            "enhancement": 0,
+            "shards": 5,
+            "priority": "1st priority for Hero EXP up to Lv. 210; Dark Favorability target (Octet Wanderers)"
+        },
+        {
+            "name": "Wu Kong",
+            "stars": 5,
+            "class": "Civil",
+            "element": "Light",
+            "level": 130,
+            "enhancement": 0,
+            "shards": 0,
+            "priority": "Break to Lv. 131 with T4 books for passive Troop ATK; equip Ruyi Golden Cudgel at Lv. 211"
+        },
+        {
+            "name": "Tania",
+            "stars": 5,
+            "class": "Military",
+            "troopType": "Cavalry",
+            "element": "Ice",
+            "level": 130,
+            "enhancement": 0,
+            "shards": 2,
+            "priority": "Hold at Lv. 130; core Match-3 cleanser/healer (slot 1 left)"
+        },
+        {
+            "name": "Moleg",
+            "stars": 5,
+            "class": "Civil",
+            "element": "Fire",
+            "level": 31,
+            "enhancement": 0,
+            "shards": 0,
+            "priority": "Push to Lv. 71 with T3 books; core Match-3 boss armor-shatter; equip Lava Hammer at Lv. 211"
+        },
+        {
+            "name": "Edmund",
+            "stars": 5,
+            "class": "Civil",
+            "element": "Light",
+            "level": 1,
+            "enhancement": 0,
+            "shards": 0,
+            "priority": "Push to Lv. 31 immediately, then Lv. 71 (50% Light revive + buff removal)"
+        },
+        {
+            "name": "Fiona",
+            "stars": 5,
+            "class": "Civil",
+            "element": "Fire",
+            "level": 31,
+            "enhancement": 0,
+            "shards": 8,
+            "shardsNeeded": 10,
+            "priority": "Buy last 2 shards in Sapphire Shop for +1 (training speed & stamina cost reduction)"
+        },
+        {
+            "name": "Kaira",
+            "stars": 5,
+            "class": "Civil",
+            "element": "Nature",
+            "level": 31,
+            "enhancement": 0,
+            "shards": 0,
+            "priority": "Hold at Lv. 31 (passive Troop HP & DEF active)"
+        },
+        {
+            "name": "Setemos",
+            "stars": 5,
+            "class": "Civil",
+            "element": "Dark",
+            "level": 31,
+            "enhancement": 0,
+            "shards": 4,
+            "priority": "Hold at Lv. 31 (passive Hunt ATK Bonus active)"
+        },
+        {
+            "name": "Tutanhet",
+            "stars": 5,
+            "class": "Military",
+            "troopType": "Archers",
+            "element": "Fire",
+            "level": 31,
+            "enhancement": 0,
+            "shards": 0,
+            "priority": "Hold at Lv. 31; use in Monster Den rally marches"
+        },
+        {
+            "name": "Gina",
+            "stars": 4,
+            "class": "Civil",
+            "element": "Dark",
+            "level": 130,
+            "enhancement": 4,
+            "shards": 29,
+            "shardsNeeded": 34,
+            "priority": "Break to Lv. 131 with T4 books (+8,000 passive Troop Capacity); 5 shards left for +5"
+        },
+        {
+            "name": "Elsa",
+            "stars": 4,
+            "class": "Civil",
+            "element": "Dark",
+            "level": 130,
+            "enhancement": 1,
+            "shards": 0,
+            "priority": "Hold at Lv. 130"
+        },
+        {
+            "name": "Odell",
+            "stars": 4,
+            "class": "Civil",
+            "element": "Ice",
+            "level": 31,
+            "enhancement": 3,
+            "shards": 1,
+            "priority": "Level slowly toward Lv. 130 with spare T2/T3 books for future Troop Capacity"
+        },
+        {
+            "name": "Christina",
+            "stars": 4,
+            "class": "Military",
+            "troopType": "Cavalry",
+            "element": "Light",
+            "level": 70,
+            "enhancement": 1,
+            "shards": 5,
+            "priority": "Hold at Lv. 70; use in Monster Den rally marches"
+        },
+        {
+            "name": "Ysera",
+            "stars": 4,
+            "class": "Military",
+            "troopType": "Cavalry",
+            "element": "Nature",
+            "level": 1,
+            "enhancement": 0,
+            "shards": 2,
+            "priority": "Do not invest books/EXP"
+        },
+        {
+            "name": "Andre",
+            "stars": 4,
+            "class": "Military",
+            "troopType": "Infantry",
+            "element": "Ice",
+            "level": 1,
+            "enhancement": 0,
+            "shards": 0,
+            "priority": "Do not invest books/EXP"
+        },
+        {
+            "name": "Lucia",
+            "stars": 3,
+            "class": "Civil",
+            "element": "Fire",
+            "level": 31,
+            "enhancement": 4,
+            "shards": 7,
+            "priority": "Hold at Lv. 31; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Chloe",
+            "stars": 3,
+            "class": "Civil",
+            "element": "Dark",
+            "level": 31,
+            "enhancement": 3,
+            "shards": 10,
+            "priority": "Hold at Lv. 31; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Tulios",
+            "stars": 3,
+            "class": "Civil",
+            "element": "Fire",
+            "level": 31,
+            "enhancement": 3,
+            "shards": 15,
+            "priority": "Hold at Lv. 31; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Aemon",
+            "stars": 3,
+            "class": "Military",
+            "troopType": "Archers",
+            "element": "Light",
+            "level": 1,
+            "enhancement": 4,
+            "shards": 8,
+            "priority": "Hold at Lv. 1; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Claudia",
+            "stars": 3,
+            "class": "Military",
+            "troopType": "Cavalry",
+            "element": "Dark",
+            "level": 1,
+            "enhancement": 3,
+            "shards": 3,
+            "priority": "Hold at Lv. 1; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Gerolin",
+            "stars": 3,
+            "class": "Military",
+            "troopType": "Infantry",
+            "element": "Nature",
+            "level": 1,
+            "enhancement": 3,
+            "shards": 9,
+            "priority": "Hold at Lv. 1; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Roger",
+            "stars": 3,
+            "class": "Military",
+            "troopType": "Archers",
+            "element": "Nature",
+            "level": 10,
+            "enhancement": 2,
+            "shards": 21,
+            "priority": "Hold at Lv. 10; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Ada",
+            "stars": 3,
+            "class": "Military",
+            "troopType": "Infantry",
+            "element": "Ice",
+            "level": 1,
+            "enhancement": 1,
+            "shards": 13,
+            "priority": "Hold at Lv. 1; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Axel",
+            "stars": 3,
+            "class": "Military",
+            "troopType": "Infantry",
+            "element": "Ice",
+            "level": 1,
+            "enhancement": 1,
+            "shards": 10,
+            "priority": "Hold at Lv. 1; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Hannah",
+            "stars": 3,
+            "class": "Military",
+            "troopType": "Cavalry",
+            "element": "Light",
+            "level": 1,
+            "enhancement": 1,
+            "shards": 14,
+            "priority": "Hold at Lv. 1; upgrade to +5 before recycling excess shards"
+        },
+        {
+            "name": "Penny",
+            "stars": 2,
+            "class": "Civil",
+            "element": "Light",
+            "level": 31,
+            "enhancement": 4,
+            "shards": 22,
+            "priority": "Upgrade to +5 now and recycle remaining shards in Hero Plaza"
+        },
+        {
+            "name": "William",
+            "stars": 2,
+            "class": "Civil",
+            "element": "Dark",
+            "level": 31,
+            "enhancement": 4,
+            "shards": 42,
+            "priority": "Upgrade to +5 now and recycle remaining shards in Hero Plaza"
+        },
+        {
+            "name": "Luke",
+            "stars": 2,
+            "class": "Military",
+            "troopType": "Infantry",
+            "element": "Light",
+            "level": 1,
+            "enhancement": 4,
+            "shards": 3,
+            "priority": "Upgrade to +5 when 2 shards drop, then recycle excess"
+        },
+        {
+            "name": "Sophia",
+            "stars": 2,
+            "class": "Military",
+            "troopType": "Cavalry",
+            "element": "Ice",
+            "level": 1,
+            "enhancement": 4,
+            "shards": 33,
+            "priority": "Upgrade to +5 now and recycle remaining shards in Hero Plaza"
+        },
+        {
+            "name": "Baron",
+            "stars": 2,
+            "class": "Military",
+            "troopType": "Archers",
+            "element": "Fire",
+            "level": 1,
+            "enhancement": 3,
+            "shards": 46,
+            "priority": "Upgrade to +5 now and recycle remaining shards in Hero Plaza"
+        }
+    ]
+}

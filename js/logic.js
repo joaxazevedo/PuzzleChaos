@@ -1,0 +1,87 @@
+// Regras puras (sem DOM), testadas em tests/logic.test.js
+export const RECRUTAR = 10;
+export const MARCOS = [11, 31, 71, 130, 131, 210, 211];
+
+// Notas [match-3, tropas] de 0 a 10: estimativa inicial, editável em cada herói
+const NOTAS = {
+  'Tania': [10, 6], 'Edith': [10, 8], 'Sirona': [9, 7], 'Moleg': [9, 6], 'Snowball & Ivy': [8, 10],
+  'Wu Kong': [7, 8], 'Edmund': [7, 5], 'Gina': [2, 8], 'Saya': [3, 7], 'Kaira': [3, 6], 'Odell': [2, 5],
+  'Tutanhet': [4, 6], 'Christina': [2, 5], 'Fiona': [3, 4], 'Setemos': [3, 4], 'Elsa': [2, 4],
+  'Lucia': [1, 3], 'Chloe': [1, 3], 'Tulios': [1, 3], 'Aemon': [1, 3],
+};
+const PADRAO = { 6: [6, 6], 5: [4, 4], 4: [2, 2], 3: [1, 1], 2: [0, 1] };
+
+export function normalizar(estado) {
+  if (!Array.isArray(estado?.heroes) || !estado.heroes.every(x => typeof x?.name === 'string'))
+    throw new Error('JSON sem a lista "heroes" com nomes');
+  const s = structuredClone(estado);
+  s.meta ??= {};
+  s.account ??= {};
+  s.account.buildings ??= {};
+  s.account.totems ??= [];
+  s.account.inventory ??= {};
+  s.lineups ??= {};
+  s.priorities ??= [];
+  s.config ??= {};
+  s.config.matchWeight ??= 50;
+  s.config.targets ??= { 6: 8, 5: 8, 4: 5, 3: 5, 2: 5 };
+  s.config.costs ??= {};
+  for (const x of s.heroes) {
+    const [m3, troop] = NOTAS[x.name] ?? PADRAO[x.stars] ?? [1, 1];
+    x.recruited ??= true;
+    x.level ??= 1;
+    x.enhancement ??= 0;
+    x.shards ??= 0;
+    x.match3 ??= m3;
+    x.troop ??= troop;
+    // o custo informado no herói alimenta a tabela da raridade
+    if (x.shardsNeeded > 0) definirCusto(s, x, x.shardsNeeded);
+    delete x.shardsNeeded;
+  }
+  return s;
+}
+
+export function custo(s, x) {
+  if (!x.recruited) return RECRUTAR;
+  return s.config.costs[x.stars]?.[x.enhancement + 1] ?? null;
+}
+
+export function definirCusto(s, x, valor) {
+  const linha = s.config.costs[x.stars] ??= {};
+  if (valor > 0) linha[x.enhancement + 1] = valor;
+  else delete linha[x.enhancement + 1];
+}
+
+// Custo desconhecido: usa o maior já conhecido na raridade, só para ordenar
+const estimativa = (s, x) => Math.max(RECRUTAR, ...Object.values(s.config.costs[x.stars] ?? {}));
+
+export function valor(s, x) {
+  const p = s.config.matchWeight / 100;
+  return x.match3 * p + x.troop * (1 - p);
+}
+
+export const noObjetivo = (s, x) => x.recruited && x.enhancement >= (s.config.targets[x.stars] ?? 8);
+
+// pontos = benefício x facilidade (quanto menos faltar, mais perto de 1)
+export function ranking(s) {
+  return s.heroes.filter(x => !noObjetivo(s, x)).map(x => {
+    const c = custo(s, x);
+    const faltam = Math.max(0, (c ?? estimativa(s, x)) - x.shards);
+    const v = valor(s, x);
+    return { heroi: x, custo: c, faltam, valor: v, pronto: c !== null && faltam === 0, pontos: v * 10 / (10 + faltam) };
+  }).sort((a, b) => b.pronto - a.pronto || b.pontos - a.pontos || a.heroi.name.localeCompare(b.heroi.name));
+}
+
+export function evoluir(s, x) {
+  const c = custo(s, x);
+  x.shards = Math.max(0, x.shards - (c ?? 0));
+  if (x.recruited) x.enhancement += 1;
+  else x.recruited = true;
+}
+
+export const proximoMarco = nivel => MARCOS.find(m => m > nivel) ?? null;
+
+export function resumoParaIA(s) {
+  return JSON.stringify({ ...s, topShardPriorities: ranking(s).slice(0, 8).map(r => ({
+    hero: r.heroi.name, shards: r.heroi.shards, cost: r.custo, score: +r.pontos.toFixed(2) })) });
+}
