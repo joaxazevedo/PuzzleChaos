@@ -20,4 +20,6 @@ GitHub > Settings > Pages > Deploy from a branch > `main` / `(root)`. No plano g
 ## Sincronizar PC e celular
 Use um repositório **privado** (ex.: `GymData`) e um fine-grained token com **Contents: Read and write** só nele.
 Preencha na aba Sync em cada aparelho. Os dados vão para `puzzlechaos.json`.
+O envio é automático a cada alteração; mudanças feitas nos dois aparelhos são unidas campo a campo
+(no mesmo campo, prevalece o aparelho que sincroniza por último).
 No iPhone: Safari > Compartilhar > Adicionar à Tela de Início, e preencha o Sync dentro do app instalado.

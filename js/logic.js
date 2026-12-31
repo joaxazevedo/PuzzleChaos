@@ -13,7 +13,7 @@ const PADRAO = { 6: [6, 6], 5: [4, 4], 4: [2, 2], 3: [1, 1], 2: [0, 1] };
 
 export function normalizar(estado) {
   if (!Array.isArray(estado?.heroes) || !estado.heroes.every(x => typeof x?.name === 'string'))
-    throw new Error('JSON sem a lista "heroes" com nomes');
+    throw new Error('JSON has no "heroes" list with names');
   const s = structuredClone(estado);
   s.meta ??= {};
   s.account ??= {};
@@ -81,7 +81,25 @@ export function evoluir(s, x) {
 
 export const proximoMarco = nivel => MARCOS.find(m => m > nivel) ?? null;
 
-export function resumoParaIA(s) {
-  return JSON.stringify({ ...s, topShardPriorities: ranking(s).slice(0, 8).map(r => ({
-    hero: r.heroi.name, shards: r.heroi.shards, cost: r.custo, score: +r.pontos.toFixed(2) })) });
+export function igual(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  const chaves = Object.keys(a);
+  return chaves.length === Object.keys(b).length && chaves.every(k => k in b && igual(a[k], b[k]));
+}
+
+const objeto = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const porNome = lista => Object.fromEntries(lista.map(x => [x.name, x]));
+
+// junta campo a campo: o que este aparelho mudou desde a base prevalece; o resto vem do remoto
+export function unir(base, local, remoto, chave) {
+  if (igual(local, base)) return remoto;
+  if (igual(remoto, base)) return local;
+  if (chave === 'heroes')
+    return Object.values(unir(porNome(base ?? []), porNome(local), porNome(remoto)));
+  if (!objeto(local) || !objeto(remoto)) return local;
+  const chaves = new Set([...Object.keys(remoto), ...Object.keys(local)]);
+  return Object.fromEntries([...chaves]
+    .map(k => [k, unir(base?.[k], local[k], remoto[k], k)])
+    .filter(([, v]) => v !== undefined));
 }

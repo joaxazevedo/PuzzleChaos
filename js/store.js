@@ -30,12 +30,11 @@ export function substituir(novo) {
   estado.meta.updatedAt = new Date().toISOString();
   persistir();
 }
-// vindo do GitHub: não conta como alteração local
+// resultado da sincronização: não conta como alteração local
 export function receber(remoto) {
   estado = normalizar(remoto);
   anterior = null;
   persistir();
-  marcarPendente(false);
 }
 export const podeDesfazer = () => anterior !== null;
 export function desfazer() {
