@@ -34,6 +34,8 @@ export function normalizar(estado) {
     x.enhancement = Math.min(x.enhancement ?? 0, MAX_ENHANCEMENT);
     x.shards ??= 0;
     x.favorability ??= 0;
+    // correção dos dados iniciais: aparelhos já salvos tinham Luke como Light
+    if (x.name === 'Luke') x.element = 'Nature';
     x.match3 ??= m3;
     x.troop ??= troop;
     // o custo informado no herói alimenta a tabela da raridade
