@@ -88,15 +88,25 @@ function telaPrioridade() {
   ];
 }
 
+// Favorability só existe para heróis 5★ ou mais
+const temFavorability = x => x.stars >= 5;
+
+function campoEnhancement(x) {
+  const el = h('select', {}, ...Array.from({ length: MAX_ENHANCEMENT + 1 }, (_, n) => h('option', { value: n, textContent: `+${n}` })));
+  el.value = x.enhancement;
+  el.onchange = () => mudar(() => { x.enhancement = +el.value; });
+  return h('label', {}, 'Enhancement', el);
+}
+
 function cardHeroi(s, x) {
   const marco = proximoMarco(x.level);
   const detalhes = h('details', { open: abertos.has(x.name) },
     h('summary', { textContent: 'Edit' }),
     h('div', { className: 'linha' },
       campo('Level', x.level, v => mudar(() => { x.level = Math.max(1, v); })),
-      campo('Enhancement (0-5)', x.enhancement, v => mudar(() => { x.enhancement = Math.min(v, MAX_ENHANCEMENT); })),
+      campoEnhancement(x),
       campo('Shards', x.shards, v => mudar(() => { x.shards = v; })),
-      campo('Favorability', x.favorability, v => mudar(() => { x.favorability = v; }))),
+      temFavorability(x) ? campo('Favorability', x.favorability, v => mudar(() => { x.favorability = v; })) : null),
     h('div', { className: 'linha' },
       campo('Next cost', s.config.costs[x.stars]?.[x.enhancement + 1], v => mudar(() => definirCusto(s, x, v))),
       campo('Match-3 score', x.match3, v => mudar(() => { x.match3 = Math.min(10, v); })),
@@ -107,7 +117,7 @@ function cardHeroi(s, x) {
   detalhes.ontoggle = () => abertos[detalhes.open ? 'add' : 'delete'](x.name);
   return h('section', { className: 'card' },
     h('h2', { textContent: x.name }),
-    h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement} · Favorability ${x.favorability}${marco ? ` · next milestone ${marco}` : ''}` }),
+    h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement}${temFavorability(x) ? ` · Favorability ${x.favorability}` : ''}${marco ? ` · next milestone ${marco}` : ''}` }),
     barraShards(s, x),
     h('div', { className: 'acoes' },
       botao('+1 Lv', () => mudar(() => { x.level += 1; }), 'sec'),

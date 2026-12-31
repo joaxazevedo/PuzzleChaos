@@ -16,6 +16,7 @@ header h1{font-size:22px;margin-right:auto}
 label{flex:1;min-width:0;font-size:12px;color:#9aa4b8;display:block}
 input,select,textarea{width:100%;font-size:16px;padding:9px;border-radius:8px;border:1px solid #35405a;background:#101522;color:#eee}
 .card select{margin-top:6px}
+.card .linha select{margin-top:0}
 button{font-size:15px;padding:10px 12px;border:0;border-radius:8px;background:#2f6feb;color:#fff}
 button.sec{background:#313b55}
 button.ok{background:#2ea043}
