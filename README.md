@@ -9,7 +9,8 @@ PWA para Puzzles & Chaos: Frozen Castle. HTML, CSS e JavaScript puro, sem build 
 - As notas (0 a 10) são **estimativas iniciais** tiradas de `docs/`; ajuste em Heroes > Editar.
 - Recrutar custa 10 Shards. O custo de cada Enhancement é informado por você e vale para a raridade.
 - Enhancement vai de 0 a 5; herói em +5 sai da lista de prioridade.
-- Herói novo: Heroes > + Add hero.
+- Herói novo: Heroes > + Add hero e busque pelo nome. O catálogo está em `data/heroes.json`, tirado de
+  https://puzzlesandchaos.wiki.gg/wiki/Heroes (edição de 20/12/2026).
 
 ## Rodar no PC
 `python -m http.server 5500` (ou Live Server do VS Code) e abra `http://localhost:5500`.

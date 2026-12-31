@@ -8,7 +8,8 @@ const status = document.querySelector('#status');
 let atual = 'herois';
 const filtro = { busca: '', stars: '', class: '', element: '' };
 const abertos = new Set();
-const novo = { aberto: false, name: '', stars: '5', classe: 'Civil', element: 'Ice', troopType: 'Infantry', recruited: true };
+const novo = { aberto: false, busca: '' };
+let catalogo = [];
 const ELEMENTOS = ['Ice', 'Fire', 'Dark', 'Light', 'Nature'];
 
 function mudar(fn) {
@@ -117,28 +118,21 @@ function cardHeroi(s, x) {
 
 function formNovoHeroi() {
   const s = store.obter();
-  const escolha = (chave, rotulo, opcoes) => {
-    const el = h('select', {}, ...opcoes.map(o => h('option', { textContent: o })));
-    el.value = novo[chave];
-    el.onchange = () => { novo[chave] = el.value; if (chave === 'classe') mostrar(); };
-    return h('label', {}, rotulo, el);
+  const meus = new Set(s.heroes.map(x => x.name));
+  const achados = h('div');
+  const adicionar = (hero, recrutado) => mudar(() => adicionarHeroi(s, hero, recrutado));
+  const pintar = () => {
+    const termo = novo.busca.trim().toLowerCase();
+    const lista = catalogo.filter(x => !meus.has(x.name) && x.name.toLowerCase().includes(termo));
+    achados.replaceChildren(...(!termo ? [] : lista.length ? lista.map(x => h('div', { className: 'opcao' },
+      h('span', {}, h('b', { textContent: x.name }), h('p', { className: 'sub', textContent: descricao(x) })),
+      h('span', { className: 'escolha' }, botao('Recruited', () => adicionar(x, true)), botao('Collecting', () => adicionar(x, false), 'sec'))))
+      : [h('p', { className: 'sub', textContent: 'No hero found outside your list.' })]));
   };
-  const nome = h('input', { value: novo.name, autocomplete: 'off', oninput: () => { novo.name = nome.value; } });
-  const form = h('details', { className: 'card', open: novo.aberto },
-    h('summary', { textContent: '+ Add hero' }),
-    h('label', {}, 'Name', nome),
-    h('div', { className: 'linha' }, escolha('stars', 'Stars', ['6', '5', '4', '3', '2']),
-      escolha('classe', 'Class', ['Civil', 'Military']), escolha('element', 'Element', ELEMENTOS)),
-    novo.classe === 'Military' ? escolha('troopType', 'Troop type', ['Infantry', 'Cavalry', 'Archers']) : null,
-    h('label', { className: 'opcao' }, h('input', { type: 'checkbox', checked: novo.recruited,
-      onchange: e => { novo.recruited = e.target.checked; } }), 'Recruited'),
-    h('div', { className: 'acoes' }, botao('Add', () => {
-      const dados = { ...novo, stars: +novo.stars };
-      try { adicionarHeroi(structuredClone(s), dados); } catch (e) { alert(e.message); return; }
-      Object.assign(filtro, { busca: dados.name.trim(), stars: '', class: '', element: '' });
-      Object.assign(novo, { aberto: false, name: '' });
-      mudar(() => adicionarHeroi(s, dados));
-    })));
+  const busca = h('input', { type: 'search', value: novo.busca, placeholder: 'Type the hero name', ariaLabel: 'Hero to add' });
+  busca.oninput = () => { novo.busca = busca.value; pintar(); };
+  pintar();
+  const form = h('details', { className: 'card', open: novo.aberto }, h('summary', { textContent: '+ Add hero' }), busca, achados);
   form.ontoggle = () => { novo.aberto = form.open; };
   return form;
 }
@@ -163,7 +157,7 @@ function telaHerois() {
   return [busca, h('div', { className: 'linha filtros' },
     seletor('stars', 'Stars', ['6', '5', '4', '3', '2']),
     seletor('class', 'Class', ['Civil', 'Military']),
-    seletor('element', 'Element', ELEMENTOS)), formNovoHeroi(), lista];
+    seletor('element', 'Element', ['Ice', 'Fire', 'Dark', 'Light', 'Nature'])), formNovoHeroi(), lista];
 }
 
 function telaConta() {
@@ -267,6 +261,7 @@ for (const b of document.querySelectorAll('nav button'))
 document.querySelector('#desfazer').onclick = () => { store.desfazer(); mostrar(); agendarSync(); };
 
 await store.carregar();
+catalogo = await (await fetch('data/heroes.json')).json();
 mostrar();
 atualizarStatus();
 navigator.storage?.persist?.();

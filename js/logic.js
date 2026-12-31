@@ -81,13 +81,11 @@ export function evoluir(s, x) {
   else x.recruited = true;
 }
 
-export function adicionarHeroi(s, { name, stars, classe, element, troopType, recruited }) {
-  const nome = name.trim();
-  if (!nome) throw new Error('Type the hero name.');
-  if (s.heroes.some(x => x.name.toLowerCase() === nome.toLowerCase())) throw new Error(`${nome} is already on the list.`);
-  const [match3, troop] = PADRAO[stars];
-  s.heroes.push({ name: nome, stars, class: classe, element, ...(classe === 'Military' && { troopType }),
-    level: 1, enhancement: 0, shards: 0, favorability: 0, recruited, match3, troop });
+// hero vem do catálogo (data/heroes.json)
+export function adicionarHeroi(s, hero, recruited) {
+  if (s.heroes.some(x => x.name === hero.name)) throw new Error(`${hero.name} is already on your list.`);
+  const [match3, troop] = NOTAS[hero.name] ?? PADRAO[hero.stars];
+  s.heroes.push({ ...hero, level: 1, enhancement: 0, shards: 0, favorability: 0, recruited, match3, troop });
 }
 
 export const proximoMarco = nivel => MARCOS.find(m => m > nivel) ?? null;

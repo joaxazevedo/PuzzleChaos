@@ -47,12 +47,13 @@ test('normalizar é estável e recusa JSON sem heróis', () => {
   assert.throws(() => normalizar({}));
 });
 
-test('adiciona herói e recusa nome repetido; enhancement para em +5', () => {
+test('adiciona herói do catálogo sem repetir; enhancement para em +5', () => {
   const s = carregar();
-  adicionarHeroi(s, { name: ' Novo ', stars: 5, classe: 'Military', element: 'Fire', troopType: 'Cavalry', recruited: false });
-  const x = heroi(s, 'Novo');
-  assert.deepEqual([x.troopType, custo(s, x)], ['Cavalry', RECRUTAR]);
-  assert.throws(() => adicionarHeroi(s, { name: 'novo', stars: 5, classe: 'Civil', element: 'Ice' }));
+  const catalogo = JSON.parse(readFileSync(new URL('../data/heroes.json', import.meta.url)));
+  adicionarHeroi(s, catalogo.find(c => c.name === 'Khaos'), false);
+  const x = heroi(s, 'Khaos');
+  assert.deepEqual([x.stars, x.class, custo(s, x)], [5, 'Civil', RECRUTAR]);
+  assert.throws(() => adicionarHeroi(s, x, true));
   Object.assign(x, { recruited: true, enhancement: 5 });
   assert.ok(!ranking(s).some(r => r.heroi === x));
 });

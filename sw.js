@@ -1,6 +1,6 @@
 importScripts('./versao.js');
 const CACHE = `pc-${self.VERSAO}`;
-const ARQUIVOS = ['./', 'index.html', 'versao.js', 'styles.css', 'manifest.webmanifest', 'data/initial-state.json',
+const ARQUIVOS = ['./', 'index.html', 'versao.js', 'styles.css', 'manifest.webmanifest', 'data/initial-state.json', 'data/heroes.json',
   'js/app.js', 'js/logic.js', 'js/store.js', 'js/github.js', 'js/ui.js', 'icons/icon-180.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE)
   .then(c => c.addAll(ARQUIVOS.map(a => new Request(a, { cache: 'reload' }))))
