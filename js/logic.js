@@ -32,6 +32,7 @@ export function normalizar(estado) {
     x.level ??= 1;
     x.enhancement ??= 0;
     x.shards ??= 0;
+    x.favorability ??= 0;
     x.match3 ??= m3;
     x.troop ??= troop;
     // o custo informado no herói alimenta a tabela da raridade

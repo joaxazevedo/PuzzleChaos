@@ -89,7 +89,8 @@ function cardHeroi(s, x) {
     h('div', { className: 'linha' },
       campo('Level', x.level, v => mudar(() => { x.level = Math.max(1, v); })),
       campo('Enhancement', x.enhancement, v => mudar(() => { x.enhancement = v; })),
-      campo('Shards', x.shards, v => mudar(() => { x.shards = v; }))),
+      campo('Shards', x.shards, v => mudar(() => { x.shards = v; })),
+      campo('Favorability', x.favorability, v => mudar(() => { x.favorability = v; }))),
     h('div', { className: 'linha' },
       campo('Next cost', s.config.costs[x.stars]?.[x.enhancement + 1], v => mudar(() => definirCusto(s, x, v))),
       campo('Match-3 score', x.match3, v => mudar(() => { x.match3 = Math.min(10, v); })),
@@ -100,7 +101,7 @@ function cardHeroi(s, x) {
   detalhes.ontoggle = () => abertos[detalhes.open ? 'add' : 'delete'](x.name);
   return h('section', { className: 'card' },
     h('h2', { textContent: x.name }),
-    h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement}${marco ? ` · next milestone ${marco}` : ''}${noObjetivo(s, x) ? ' · goal reached' : ''}` }),
+    h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement} · Favorability ${x.favorability}${marco ? ` · next milestone ${marco}` : ''}${noObjetivo(s, x) ? ' · goal reached' : ''}` }),
     barraShards(s, x),
     h('div', { className: 'acoes' },
       botao('+1 Lv', () => mudar(() => { x.level += 1; }), 'sec'),
