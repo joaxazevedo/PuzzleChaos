@@ -8,7 +8,6 @@ const status = document.querySelector('#status');
 let atual = 'herois';
 const filtro = { busca: '', stars: '', class: '', element: '' };
 const abertos = new Set();
-const novo = { aberto: false, busca: '' };
 let catalogo = [];
 const ELEMENTOS = ['Ice', 'Fire', 'Dark', 'Light', 'Nature'];
 
@@ -37,7 +36,9 @@ async function sync() {
 }
 
 const estrelas = x => `${x.stars}★`;
-const descricao = x => [estrelas(x), x.class, x.element, x.troopType].filter(Boolean).join(' · ');
+const tierDe = nome => catalogo.find(c => c.name === nome)?.tier;
+const descricao = x => [estrelas(x), x.class, x.element, x.troopType, tierDe(x.name) && `Tier ${tierDe(x.name)}`]
+  .filter(Boolean).join(' · ');
 
 function barraShards(s, x) {
   if (noMaximo(x)) return h('p', { className: 'sub', textContent: `Enhancement maxed · ${x.shards} Shards spare` });
@@ -116,34 +117,27 @@ function cardHeroi(s, x) {
     detalhes);
 }
 
-function formNovoHeroi() {
-  const s = store.obter();
-  const meus = new Set(s.heroes.map(x => x.name));
-  const achados = h('div');
-  const adicionar = (hero, recrutado) => mudar(() => adicionarHeroi(s, hero, recrutado));
-  const pintar = () => {
-    const termo = novo.busca.trim().toLowerCase();
-    const lista = catalogo.filter(x => !meus.has(x.name) && x.name.toLowerCase().includes(termo));
-    achados.replaceChildren(...(!termo ? [] : lista.length ? lista.map(x => h('div', { className: 'opcao' },
-      h('span', {}, h('b', { textContent: x.name }), h('p', { className: 'sub', textContent: descricao(x) })),
-      h('span', { className: 'escolha' }, botao('Recruited', () => adicionar(x, true)), botao('Collecting', () => adicionar(x, false), 'sec'))))
-      : [h('p', { className: 'sub', textContent: 'No hero found outside your list.' })]));
-  };
-  const busca = h('input', { type: 'search', value: novo.busca, placeholder: 'Type the hero name', ariaLabel: 'Hero to add' });
-  busca.oninput = () => { novo.busca = busca.value; pintar(); };
-  pintar();
-  const form = h('details', { className: 'card', open: novo.aberto }, h('summary', { textContent: '+ Add hero' }), busca, achados);
-  form.ontoggle = () => { novo.aberto = form.open; };
-  return form;
+// herói do catálogo que ainda não está no roster
+function cardNovo(s, x) {
+  const adicionar = recrutado => mudar(() => adicionarHeroi(s, x, recrutado));
+  return h('section', { className: 'card fora' },
+    h('h2', { textContent: x.name }),
+    h('p', { className: 'sub', textContent: `${descricao(x)} · not on your roster` }),
+    h('div', { className: 'acoes' }, botao('Recruited', () => adicionar(true)), botao('Collecting', () => adicionar(false), 'sec')));
 }
 
 function telaHerois() {
   const s = store.obter();
   const lista = h('div');
-  const pintar = () => lista.replaceChildren(...s.heroes
-    .filter(x => x.name.toLowerCase().includes(filtro.busca.toLowerCase()) &&
-      ['stars', 'class', 'element'].every(k => !filtro[k] || String(x[k]) === filtro[k]))
-    .map(x => cardHeroi(s, x)));
+  const passa = x => x.name.toLowerCase().includes(filtro.busca.trim().toLowerCase()) &&
+    ['stars', 'class', 'element'].every(k => !filtro[k] || String(x[k]) === filtro[k]);
+  const pintar = () => {
+    const meus = new Set(s.heroes.map(x => x.name));
+    // quem está fora do roster só aparece durante uma busca
+    const fora = filtro.busca.trim() ? catalogo.filter(x => !meus.has(x.name) && passa(x)) : [];
+    const cards = [...s.heroes.filter(passa).map(x => cardHeroi(s, x)), ...fora.map(x => cardNovo(s, x))];
+    lista.replaceChildren(...(cards.length ? cards : [h('p', { className: 'sub', textContent: 'No hero found.' })]));
+  };
   const busca = h('input', { type: 'search', placeholder: 'Search hero', value: filtro.busca });
   busca.oninput = () => { filtro.busca = busca.value; pintar(); };
   const seletor = (chave, titulo, opcoes) => {
@@ -157,7 +151,7 @@ function telaHerois() {
   return [busca, h('div', { className: 'linha filtros' },
     seletor('stars', 'Stars', ['6', '5', '4', '3', '2']),
     seletor('class', 'Class', ['Civil', 'Military']),
-    seletor('element', 'Element', ['Ice', 'Fire', 'Dark', 'Light', 'Nature'])), formNovoHeroi(), lista];
+    seletor('element', 'Element', ['Ice', 'Fire', 'Dark', 'Light', 'Nature'])), lista];
 }
 
 function telaConta() {

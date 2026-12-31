@@ -10,6 +10,8 @@ const NOTAS = {
   'Tutanhet': [4, 6], 'Christina': [2, 5], 'Fiona': [3, 4], 'Setemos': [3, 4], 'Elsa': [2, 4],
   'Lucia': [1, 3], 'Chloe': [1, 3], 'Tulios': [1, 3], 'Aemon': [1, 3],
 };
+// herói novo com tier S ou A nos tier lists começa com notas melhores
+const POR_TIER = { S: [9, 7], A: [8, 6] };
 const PADRAO = { 6: [6, 6], 5: [4, 4], 4: [2, 2], 3: [1, 1], 2: [0, 1] };
 
 export function normalizar(estado) {
@@ -84,9 +86,10 @@ export function evoluir(s, x) {
 }
 
 // hero vem do catálogo (data/heroes.json)
-export function adicionarHeroi(s, hero, recruited) {
+// hero vem do catálogo (data/heroes.json); o tier fica só no catálogo
+export function adicionarHeroi(s, { tier, ...hero }, recruited) {
   if (s.heroes.some(x => x.name === hero.name)) throw new Error(`${hero.name} is already on your list.`);
-  const [match3, troop] = NOTAS[hero.name] ?? PADRAO[hero.stars];
+  const [match3, troop] = NOTAS[hero.name] ?? POR_TIER[tier] ?? PADRAO[hero.stars];
   s.heroes.push({ ...hero, level: 1, enhancement: 0, shards: 0, favorability: 0, recruited, match3, troop });
 }
 

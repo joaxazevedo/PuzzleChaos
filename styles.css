@@ -23,8 +23,7 @@ button.ok{background:#2ea043}
 .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .opcao{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:#eee;padding:6px 0}
 label.opcao{justify-content:flex-start}
-.escolha{display:flex;gap:6px;flex:none}
-.opcao .sub{margin:0}
+.fora{border:1px dashed #35405a}
 .opcao input{width:20px;height:20px}
 summary{margin-top:8px;color:#8ab4ff;cursor:pointer}
 progress{width:100%;accent-color:#2f6feb}
