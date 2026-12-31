@@ -1,6 +1,6 @@
 import * as store from './store.js';
 import * as gh from './github.js';
-import { ranking, custo, definirCusto, evoluir, noObjetivo, proximoMarco } from './logic.js';
+import { ranking, custo, definirCusto, evoluir, noMaximo, proximoMarco, adicionarHeroi, MAX_ENHANCEMENT } from './logic.js';
 import { h, campo, botao } from './ui.js';
 
 const tela = document.querySelector('#tela');
@@ -8,6 +8,8 @@ const status = document.querySelector('#status');
 let atual = 'herois';
 const filtro = { busca: '', stars: '', class: '', element: '' };
 const abertos = new Set();
+const novo = { aberto: false, name: '', stars: '5', classe: 'Civil', element: 'Ice', troopType: 'Infantry', recruited: true };
+const ELEMENTOS = ['Ice', 'Fire', 'Dark', 'Light', 'Nature'];
 
 function mudar(fn) {
   store.alterar(fn);
@@ -37,6 +39,7 @@ const estrelas = x => `${x.stars}★`;
 const descricao = x => [estrelas(x), x.class, x.element, x.troopType].filter(Boolean).join(' · ');
 
 function barraShards(s, x) {
+  if (noMaximo(x)) return h('p', { className: 'sub', textContent: `Enhancement maxed · ${x.shards} Shards spare` });
   const c = custo(s, x);
   const alvo = !x.recruited ? 'recruit' : `+${x.enhancement + 1}`;
   return h('div', {},
@@ -50,6 +53,7 @@ function pedirCusto(x) {
 }
 
 function botaoEvoluir(s, x) {
+  if (noMaximo(x)) return null;
   const c = custo(s, x);
   if (c === null) return botao('Set cost', () => pedirCusto(x), 'sec');
   return botao(x.recruited ? `Upgrade +${x.enhancement + 1}` : 'Recruit', () => {
@@ -88,7 +92,7 @@ function cardHeroi(s, x) {
     h('summary', { textContent: 'Edit' }),
     h('div', { className: 'linha' },
       campo('Level', x.level, v => mudar(() => { x.level = Math.max(1, v); })),
-      campo('Enhancement', x.enhancement, v => mudar(() => { x.enhancement = v; })),
+      campo('Enhancement (0-5)', x.enhancement, v => mudar(() => { x.enhancement = Math.min(v, MAX_ENHANCEMENT); })),
       campo('Shards', x.shards, v => mudar(() => { x.shards = v; })),
       campo('Favorability', x.favorability, v => mudar(() => { x.favorability = v; }))),
     h('div', { className: 'linha' },
@@ -101,7 +105,7 @@ function cardHeroi(s, x) {
   detalhes.ontoggle = () => abertos[detalhes.open ? 'add' : 'delete'](x.name);
   return h('section', { className: 'card' },
     h('h2', { textContent: x.name }),
-    h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement} · Favorability ${x.favorability}${marco ? ` · next milestone ${marco}` : ''}${noObjetivo(s, x) ? ' · goal reached' : ''}` }),
+    h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement} · Favorability ${x.favorability}${marco ? ` · next milestone ${marco}` : ''}` }),
     barraShards(s, x),
     h('div', { className: 'acoes' },
       botao('+1 Lv', () => mudar(() => { x.level += 1; }), 'sec'),
@@ -109,6 +113,34 @@ function cardHeroi(s, x) {
       somarShards(x, 1), botaoEvoluir(s, x)),
     x.priority ? h('p', { className: 'sub nota', textContent: x.priority }) : null,
     detalhes);
+}
+
+function formNovoHeroi() {
+  const s = store.obter();
+  const escolha = (chave, rotulo, opcoes) => {
+    const el = h('select', {}, ...opcoes.map(o => h('option', { textContent: o })));
+    el.value = novo[chave];
+    el.onchange = () => { novo[chave] = el.value; if (chave === 'classe') mostrar(); };
+    return h('label', {}, rotulo, el);
+  };
+  const nome = h('input', { value: novo.name, autocomplete: 'off', oninput: () => { novo.name = nome.value; } });
+  const form = h('details', { className: 'card', open: novo.aberto },
+    h('summary', { textContent: '+ Add hero' }),
+    h('label', {}, 'Name', nome),
+    h('div', { className: 'linha' }, escolha('stars', 'Stars', ['6', '5', '4', '3', '2']),
+      escolha('classe', 'Class', ['Civil', 'Military']), escolha('element', 'Element', ELEMENTOS)),
+    novo.classe === 'Military' ? escolha('troopType', 'Troop type', ['Infantry', 'Cavalry', 'Archers']) : null,
+    h('label', { className: 'opcao' }, h('input', { type: 'checkbox', checked: novo.recruited,
+      onchange: e => { novo.recruited = e.target.checked; } }), 'Recruited'),
+    h('div', { className: 'acoes' }, botao('Add', () => {
+      const dados = { ...novo, stars: +novo.stars };
+      try { adicionarHeroi(structuredClone(s), dados); } catch (e) { alert(e.message); return; }
+      Object.assign(filtro, { busca: dados.name.trim(), stars: '', class: '', element: '' });
+      Object.assign(novo, { aberto: false, name: '' });
+      mudar(() => adicionarHeroi(s, dados));
+    })));
+  form.ontoggle = () => { novo.aberto = form.open; };
+  return form;
 }
 
 function telaHerois() {
@@ -131,7 +163,7 @@ function telaHerois() {
   return [busca, h('div', { className: 'linha filtros' },
     seletor('stars', 'Stars', ['6', '5', '4', '3', '2']),
     seletor('class', 'Class', ['Civil', 'Military']),
-    seletor('element', 'Element', ['Ice', 'Fire', 'Dark', 'Light', 'Nature'])), lista];
+    seletor('element', 'Element', ELEMENTOS)), formNovoHeroi(), lista];
 }
 
 function telaConta() {

@@ -1,5 +1,6 @@
 // Regras puras (sem DOM), testadas em tests/logic.test.js
 export const RECRUTAR = 10;
+export const MAX_ENHANCEMENT = 5;
 export const MARCOS = [11, 31, 71, 130, 131, 210, 211];
 
 // Notas [match-3, tropas] de 0 a 10: estimativa inicial, editável em cada herói
@@ -24,13 +25,13 @@ export function normalizar(estado) {
   s.priorities ??= [];
   s.config ??= {};
   s.config.matchWeight ??= 50;
-  s.config.targets ??= { 6: 8, 5: 8, 4: 5, 3: 5, 2: 5 };
+  delete s.config.targets;
   s.config.costs ??= {};
   for (const x of s.heroes) {
     const [m3, troop] = NOTAS[x.name] ?? PADRAO[x.stars] ?? [1, 1];
     x.recruited ??= true;
     x.level ??= 1;
-    x.enhancement ??= 0;
+    x.enhancement = Math.min(x.enhancement ?? 0, MAX_ENHANCEMENT);
     x.shards ??= 0;
     x.favorability ??= 0;
     x.match3 ??= m3;
@@ -61,11 +62,11 @@ export function valor(s, x) {
   return x.match3 * p + x.troop * (1 - p);
 }
 
-export const noObjetivo = (s, x) => x.recruited && x.enhancement >= (s.config.targets[x.stars] ?? 8);
+export const noMaximo = x => x.recruited && x.enhancement >= MAX_ENHANCEMENT;
 
 // pontos = benefício x facilidade (quanto menos faltar, mais perto de 1)
 export function ranking(s) {
-  return s.heroes.filter(x => !noObjetivo(s, x)).map(x => {
+  return s.heroes.filter(x => !noMaximo(x)).map(x => {
     const c = custo(s, x);
     const faltam = Math.max(0, (c ?? estimativa(s, x)) - x.shards);
     const v = valor(s, x);
@@ -78,6 +79,15 @@ export function evoluir(s, x) {
   x.shards = Math.max(0, x.shards - (c ?? 0));
   if (x.recruited) x.enhancement += 1;
   else x.recruited = true;
+}
+
+export function adicionarHeroi(s, { name, stars, classe, element, troopType, recruited }) {
+  const nome = name.trim();
+  if (!nome) throw new Error('Type the hero name.');
+  if (s.heroes.some(x => x.name.toLowerCase() === nome.toLowerCase())) throw new Error(`${nome} is already on the list.`);
+  const [match3, troop] = PADRAO[stars];
+  s.heroes.push({ name: nome, stars, class: classe, element, ...(classe === 'Military' && { troopType }),
+    level: 1, enhancement: 0, shards: 0, favorability: 0, recruited, match3, troop });
 }
 
 export const proximoMarco = nivel => MARCOS.find(m => m > nivel) ?? null;

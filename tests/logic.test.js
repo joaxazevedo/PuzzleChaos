@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { normalizar, ranking, custo, evoluir, RECRUTAR } from '../js/logic.js';
+import { normalizar, ranking, custo, evoluir, adicionarHeroi, RECRUTAR } from '../js/logic.js';
 
 const carregar = () => normalizar(JSON.parse(readFileSync(new URL('../data/initial-state.json', import.meta.url))));
 const heroi = (s, nome) => s.heroes.find(x => x.name === nome);
@@ -45,4 +45,14 @@ test('normalizar é estável e recusa JSON sem heróis', () => {
   const s = carregar();
   assert.deepEqual(normalizar(s), s);
   assert.throws(() => normalizar({}));
+});
+
+test('adiciona herói e recusa nome repetido; enhancement para em +5', () => {
+  const s = carregar();
+  adicionarHeroi(s, { name: ' Novo ', stars: 5, classe: 'Military', element: 'Fire', troopType: 'Cavalry', recruited: false });
+  const x = heroi(s, 'Novo');
+  assert.deepEqual([x.troopType, custo(s, x)], ['Cavalry', RECRUTAR]);
+  assert.throws(() => adicionarHeroi(s, { name: 'novo', stars: 5, classe: 'Civil', element: 'Ice' }));
+  Object.assign(x, { recruited: true, enhancement: 5 });
+  assert.ok(!ranking(s).some(r => r.heroi === x));
 });
