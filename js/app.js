@@ -126,9 +126,8 @@ function cardHeroi(s, x) {
     h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement}${temFavorability(x) ? ` · Favorability ${x.favorability}` : ''}${x.power ? ` · Power ${x.power.toLocaleString('en-US')}` : ''}${marco ? ` · next milestone ${marco}` : ''}` }),
     barraShards(s, x),
     h('div', { className: 'acoes' },
-      botao('+1 Lv', () => mudar(() => { x.level += 1; }), 'sec'),
-      botao('+5 Lv', () => mudar(() => { x.level += 5; }), 'sec'),
-      noMaximo(x) ? null : somarShards(x, 1), botaoEvoluir(s, x)),
+      noMaximo(x) ? null : somarShards(x, 1),
+      x.recruited && custo(s, x) !== null ? null : botaoEvoluir(s, x)),
     x.priority ? h('p', { className: 'sub nota', textContent: x.priority }) : null,
     detalhes);
 }

@@ -1,1 +1,1 @@
-self.VERSAO = '0.8.2';
+self.VERSAO = '0.8.3';
