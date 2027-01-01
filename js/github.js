@@ -38,6 +38,7 @@ async function executar(ocupado) {
       message: 'sync puzzlechaos', content: paraBase64(JSON.stringify(unido, null, 1)), sha: arq?.sha }) });
   localStorage.setItem('pc-base-estado', JSON.stringify(unido));
   store.marcarPendente(!igual(store.obter(), unido));
+  localStorage.setItem('pc-ultimo', new Date().toISOString());
   return recebeu;
 }
 

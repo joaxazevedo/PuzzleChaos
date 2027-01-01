@@ -34,6 +34,7 @@ test('envia sozinho e une as alterações de dois aparelhos', async () => {
   await store.carregar();
   await sincronizar();
   assert.equal(envios, 1);
+  assert.ok(Date.parse(pc.getItem('pc-ultimo')));
   await sincronizar();
   assert.equal(envios, 1, 'sem alteração não há envio');
 

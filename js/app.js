@@ -23,8 +23,13 @@ function agendarSync(espera = 800) {
   clearTimeout(relogio);
   relogio = setTimeout(sync, espera); // junta toques seguidos em um envio só
 }
+// data e hora da última sincronização concluída neste aparelho
+function ultimaSync() {
+  const quando = localStorage.getItem('pc-ultimo');
+  return quando ? ` · ${new Date(quando).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}` : '';
+}
 function atualizarStatus(msg) {
-  status.textContent = msg ?? (!gh.config()?.token ? 'this device only' : store.pendente() ? 'syncing…' : 'synced');
+  status.textContent = msg ?? (!gh.config()?.token ? 'this device only' : store.pendente() ? 'syncing…' : `synced${ultimaSync()}`);
 }
 const digitando = () => document.activeElement?.matches('input:not([type=checkbox], [type=range], [type=file]), textarea') ?? false;
 async function sync() {
