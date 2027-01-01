@@ -1,6 +1,6 @@
 import * as store from './store.js';
 import * as gh from './github.js';
-import { ranking, custo, definirCusto, evoluir, noMaximo, proximoMarco, adicionarHeroi, MAX_ENHANCEMENT } from './logic.js';
+import { ranking, custo, definirCusto, evoluir, porPower, noMaximo, proximoMarco, adicionarHeroi, MAX_ENHANCEMENT } from './logic.js';
 import { h, campo, botao } from './ui.js';
 
 const tela = document.querySelector('#tela');
@@ -106,9 +106,10 @@ function cardHeroi(s, x) {
       campo('Level', x.level, v => mudar(() => { x.level = Math.max(1, v); })),
       campoEnhancement(x),
       campo('Shards', x.shards, v => mudar(() => { x.shards = v; })),
-      temFavorability(x) ? campo('Favorability', x.favorability, v => mudar(() => { x.favorability = v; })) : null),
+      campo('Next cost', s.config.costs[x.stars]?.[x.enhancement + 1], v => mudar(() => definirCusto(s, x, v)))),
     h('div', { className: 'linha' },
-      campo('Next cost', s.config.costs[x.stars]?.[x.enhancement + 1], v => mudar(() => definirCusto(s, x, v))),
+      campo('Power', x.power, v => mudar(() => { x.power = v; })),
+      temFavorability(x) ? campo('Favorability', x.favorability, v => mudar(() => { x.favorability = v; })) : null,
       campo('Match-3 score', x.match3, v => mudar(() => { x.match3 = Math.min(10, v); })),
       campo('Troop score', x.troop, v => mudar(() => { x.troop = Math.min(10, v); }))),
     h('label', { className: 'opcao' }, h('input', { type: 'checkbox', checked: x.recruited,
@@ -117,7 +118,7 @@ function cardHeroi(s, x) {
   detalhes.ontoggle = () => abertos[detalhes.open ? 'add' : 'delete'](x.name);
   return h('section', { className: 'card' },
     h('h2', { textContent: x.name }),
-    h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement}${temFavorability(x) ? ` · Favorability ${x.favorability}` : ''}${marco ? ` · next milestone ${marco}` : ''}` }),
+    h('p', { className: 'sub', textContent: `${descricao(x)} · Lv. ${x.level} +${x.enhancement}${temFavorability(x) ? ` · Favorability ${x.favorability}` : ''}${x.power ? ` · Power ${x.power.toLocaleString('en-US')}` : ''}${marco ? ` · next milestone ${marco}` : ''}` }),
     barraShards(s, x),
     h('div', { className: 'acoes' },
       botao('+1 Lv', () => mudar(() => { x.level += 1; }), 'sec'),
@@ -145,7 +146,7 @@ function telaHerois() {
     const meus = new Set(s.heroes.map(x => x.name));
     // quem está fora do roster só aparece durante uma busca
     const fora = filtro.busca.trim() ? catalogo.filter(x => !meus.has(x.name) && passa(x)) : [];
-    const cards = [...s.heroes.filter(passa).map(x => cardHeroi(s, x)), ...fora.map(x => cardNovo(s, x))];
+    const cards = [...porPower(s.heroes.filter(passa)).map(x => cardHeroi(s, x)), ...fora.map(x => cardNovo(s, x))];
     lista.replaceChildren(...(cards.length ? cards : [h('p', { className: 'sub', textContent: 'No hero found.' })]));
   };
   const busca = h('input', { type: 'search', placeholder: 'Search hero', value: filtro.busca });

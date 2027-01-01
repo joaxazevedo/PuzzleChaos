@@ -36,6 +36,7 @@ export function normalizar(estado) {
     x.enhancement = Math.min(x.enhancement ?? 0, MAX_ENHANCEMENT);
     x.shards ??= 0;
     x.favorability ??= 0;
+    x.power ??= 0;
     // correção dos dados iniciais: aparelhos já salvos tinham Luke como Light
     if (x.name === 'Luke') x.element = 'Nature';
     x.match3 ??= m3;
@@ -90,8 +91,11 @@ export function evoluir(s, x) {
 export function adicionarHeroi(s, { tier, ...hero }, recruited) {
   if (s.heroes.some(x => x.name === hero.name)) throw new Error(`${hero.name} is already on your list.`);
   const [match3, troop] = NOTAS[hero.name] ?? POR_TIER[tier] ?? PADRAO[hero.stars];
-  s.heroes.push({ ...hero, level: 1, enhancement: 0, shards: 0, favorability: 0, recruited, match3, troop });
+  s.heroes.push({ ...hero, level: 1, enhancement: 0, shards: 0, favorability: 0, power: 0, recruited, match3, troop });
 }
+
+// maior Power primeiro, como no jogo; empates mantêm a ordem do roster
+export const porPower = herois => [...herois].sort((a, b) => b.power - a.power);
 
 export const proximoMarco = nivel => MARCOS.find(m => m > nivel) ?? null;
 

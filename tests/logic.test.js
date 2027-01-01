@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { normalizar, ranking, custo, evoluir, adicionarHeroi, RECRUTAR } from '../js/logic.js';
+import { normalizar, ranking, custo, evoluir, adicionarHeroi, porPower, RECRUTAR } from '../js/logic.js';
 
 const carregar = () => normalizar(JSON.parse(readFileSync(new URL('../data/initial-state.json', import.meta.url))));
 const heroi = (s, nome) => s.heroes.find(x => x.name === nome);
@@ -56,4 +56,12 @@ test('adiciona herói do catálogo sem repetir; enhancement para em +5', () => {
   assert.throws(() => adicionarHeroi(s, x, true));
   Object.assign(x, { recruited: true, enhancement: 5 });
   assert.ok(!ranking(s).some(r => r.heroi === x));
+});
+
+test('ordena por Power sem mexer no roster', () => {
+  const s = carregar();
+  heroi(s, 'Gina').power = 500;
+  heroi(s, 'Saya').power = 900;
+  assert.deepEqual(porPower(s.heroes).slice(0, 3).map(x => x.name), ['Saya', 'Gina', 'Snowball & Ivy']);
+  assert.equal(s.heroes[0].name, 'Snowball & Ivy');
 });
