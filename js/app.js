@@ -46,7 +46,7 @@ const descricao = x => [estrelas(x), x.class, x.element, x.troopType, tierDe(x.n
   .filter(Boolean).join(' · ');
 
 function barraShards(s, x) {
-  if (noMaximo(x)) return h('p', { className: 'sub', textContent: `Enhancement maxed · ${x.shards} Shards spare` });
+  if (noMaximo(x)) return h('p', { className: 'sub', textContent: 'Enhancement maxed' });
   const c = custo(s, x);
   const alvo = !x.recruited ? 'recruit' : `+${x.enhancement + 1}`;
   return h('div', {},
@@ -110,8 +110,8 @@ function cardHeroi(s, x) {
     h('div', { className: 'linha' },
       campo('Level', x.level, v => mudar(() => { x.level = Math.max(1, v); })),
       campoEnhancement(x),
-      campo('Shards', x.shards, v => mudar(() => { x.shards = v; })),
-      campo('Next cost', s.config.costs[x.stars]?.[x.enhancement + 1], v => mudar(() => definirCusto(s, x, v)))),
+      noMaximo(x) ? null : campo('Shards', x.shards, v => mudar(() => { x.shards = v; })),
+      noMaximo(x) ? null : campo('Next cost', s.config.costs[x.stars]?.[x.enhancement + 1], v => mudar(() => definirCusto(s, x, v)))),
     h('div', { className: 'linha' },
       campo('Power', x.power, v => mudar(() => { x.power = v; })),
       temFavorability(x) ? campo('Favorability', x.favorability, v => mudar(() => { x.favorability = v; })) : null,
@@ -128,7 +128,7 @@ function cardHeroi(s, x) {
     h('div', { className: 'acoes' },
       botao('+1 Lv', () => mudar(() => { x.level += 1; }), 'sec'),
       botao('+5 Lv', () => mudar(() => { x.level += 5; }), 'sec'),
-      somarShards(x, 1), botaoEvoluir(s, x)),
+      noMaximo(x) ? null : somarShards(x, 1), botaoEvoluir(s, x)),
     x.priority ? h('p', { className: 'sub nota', textContent: x.priority }) : null,
     detalhes);
 }
