@@ -211,9 +211,14 @@ function telaTimes() {
   ];
 }
 
+// YYYYMMDDHHmm - PC.json, no horário do aparelho
+function nomeBackup(d = new Date()) {
+  const dois = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${[d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes()].map(dois).join('')} - PC.json`;
+}
 async function baixar() {
   const arquivo = new File([JSON.stringify(store.obter(), null, 1)],
-    `puzzlechaos-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
+    nomeBackup(), { type: 'application/json' });
   if (navigator.canShare?.({ files: [arquivo] })) return navigator.share({ files: [arquivo] }).catch(() => {});
   h('a', { href: URL.createObjectURL(arquivo), download: arquivo.name }).click();
 }
